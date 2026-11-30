@@ -4,6 +4,14 @@
     "github>Friedinger/configs//renovate/recommended.json",
     "github>Friedinger/configs//renovate/friedinger.json"
   ],
+  "packageRules": [
+    {
+      "description": "The config validator releases very often, so only update it weekly (majors are not limited)",
+      "matchPackageNames": ["@suzuki-shunsuke/renovate-config-validator"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "extends": ["schedule:earlyMondays"]
+    }
+  ],
   "customManagers": [
     {
       "description": "Update versions annotated with a renovate comment in workflow inputs",
