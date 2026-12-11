@@ -13,7 +13,7 @@ This directory contains configuration files for the Renovate bot, which is used 
 
 The top-level files in this directory (`recommended.json` etc.) are generated and must not be edited or committed by hand. The sources live in `src/` (building blocks in `src/base/`) and reference each other with `@/`, which points to `src/`. `build.mjs` resolves all of them into standalone files, so a release tag (e.g. `#v1.4.0`) contains everything and no preset points to `main`.
 
-CI builds and commits the generated files on `main` and again when releasing, before the tag is created. Feature branches must not change them (CI fails otherwise). To try a change locally, run:
+CI builds and commits the generated files on `main`. A release fails if they are outdated. Feature branches must not change them (CI fails otherwise). To try a change locally, run:
 
 ```bash
 npm run renovate:build
