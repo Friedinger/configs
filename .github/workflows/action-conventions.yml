@@ -36,7 +36,6 @@ jobs:
 
   enforce-branch-names:
     name: Enforce pull request branch names
-    if: github.head_ref != github.event.repository.default_branch || github.event.pull_request.head.repo.full_name != github.repository
     runs-on: ubuntu-latest
     permissions:
       pull-requests: write
@@ -47,5 +46,6 @@ jobs:
         with:
           path: https://raw.githubusercontent.com/Friedinger/configs/refs/heads/main/conventions/branches.yml
           useWildcardPatterns: true
+          ignoreDefaultBranch: true
           comment: |
             Your branch `{branch}` doesn't quite match our expected naming conventions: {patterns}
