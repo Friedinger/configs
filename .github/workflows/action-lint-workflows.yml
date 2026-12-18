@@ -1,4 +1,4 @@
-name: Actionlint
+name: Lint workflows
 
 on:
   workflow_call:
@@ -9,8 +9,8 @@ on:
         type: string
 
 jobs:
-  actionlint:
-    name: Actionlint
+  lint-workflows:
+    name: Lint workflows
     runs-on: ubuntu-latest
 
     steps:
