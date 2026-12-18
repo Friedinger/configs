@@ -8,6 +8,8 @@ on:
         required: false
         type: string
 
+permissions: {}
+
 jobs:
   labeler:
     name: Auto-assign pull request labels

@@ -8,9 +8,10 @@ on:
     paths: [.github/workflows/sync-webhook.yml]
   workflow_dispatch:
 
+permissions: {}
+
 jobs:
   run:
-    permissions: {}
     # uses: Friedinger/configs/.github/workflows/action-sync-webhook.yml@main
     uses: $/.github/workflows/action-sync-webhook.yml
     secrets:
