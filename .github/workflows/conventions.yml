@@ -4,6 +4,8 @@ on:
   pull_request:
     types: [opened]
 
+permissions: {}
+
 jobs:
   run:
     # uses: Friedinger/configs/.github/workflows/action-conventions.yml@main

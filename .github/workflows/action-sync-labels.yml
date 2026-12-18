@@ -8,13 +8,15 @@ on:
         required: false
         type: string
 
-permissions:
-  issues: write
+permissions: {}
 
 jobs:
   labels:
     name: Sync labels
     runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      issues: write
 
     steps:
       - name: Checkout additional config

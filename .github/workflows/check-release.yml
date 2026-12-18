@@ -11,16 +11,22 @@ on:
         description: "The version to release (e.g., 1.2.3 or v1.2.3)."
         required: true
 
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || (github.event_name == 'workflow_dispatch' && github.run_id) || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   lint-workflows:
     # uses: Friedinger/configs/.github/workflows/action-lint-workflows.yml@main
     uses: $/.github/workflows/action-lint-workflows.yml
-    with:
-      profile: correctness
 
   codelint:
     name: Code Lint
     runs-on: ubuntu-latest
+    timeout-minutes: 10
 
     steps:
       - name: Checkout code
@@ -41,6 +47,7 @@ jobs:
   renovate:
     name: Validate Renovate Config
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: Checkout code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -104,6 +111,7 @@ jobs:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     needs: [lint-workflows, codelint, renovate]
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     permissions:
       contents: write
     steps:
