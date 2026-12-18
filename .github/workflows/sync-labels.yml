@@ -11,7 +11,7 @@ on:
 jobs:
   run:
     # uses: Friedinger/configs/.github/workflows/action-sync-labels.yml@main
-    uses: ./.github/workflows/action-sync-labels.yml
+    uses: $/.github/workflows/action-sync-labels.yml
     permissions:
       issues: write
     # with:
