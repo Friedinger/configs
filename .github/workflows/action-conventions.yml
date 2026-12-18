@@ -27,8 +27,10 @@ jobs:
 
       - name: Merge Configs
         if: ${{ inputs.additional-labeler-config }}
+        env:
+          ADDITIONAL_LABELER_CONFIG: ${{ inputs.additional-labeler-config }}
         run: |
-          cat ${{ inputs.additional-labeler-config }} >> labeler-config.yml
+          cat "$ADDITIONAL_LABELER_CONFIG" >> labeler-config.yml
 
       - uses: actions/labeler@bf12e9b00b37c5c0ca2b87b79b2daf7891dbda13 # v7.0.0
         with:
