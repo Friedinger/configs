@@ -22,8 +22,6 @@ jobs:
   lint-workflows:
     # uses: Friedinger/configs/.github/workflows/action-lint-workflows.yml@main
     uses: $/.github/workflows/action-lint-workflows.yml
-    with:
-      profile: correctness
 
   codelint:
     name: Code Lint
