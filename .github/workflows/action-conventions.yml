@@ -12,6 +12,7 @@ jobs:
   labeler:
     name: Auto-assign pull request labels
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     permissions:
       pull-requests: write
 
@@ -39,6 +40,7 @@ jobs:
   enforce-branch-names:
     name: Enforce pull request branch names
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     permissions:
       pull-requests: write
 
