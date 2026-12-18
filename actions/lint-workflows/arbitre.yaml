@@ -1,0 +1,4 @@
+paths:
+  .github/workflows/{conventions,sync-labels,sync-webhook}.yml:
+    ignore:
+      - concurrency-limits
