@@ -14,7 +14,7 @@ on:
 jobs:
   actionlint:
     # uses: Friedinger/configs/.github/workflows/action-actionlint.yml@main
-    uses: ./.github/workflows/action-actionlint.yml
+    uses: $/.github/workflows/action-actionlint.yml
     with:
       profile: correctness
 
