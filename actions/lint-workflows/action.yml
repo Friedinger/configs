@@ -1,0 +1,17 @@
+name: Lint workflows
+description: Lints the GitHub Actions workflows of a repository with arbitre and the shared configuration.
+
+inputs:
+  profile:
+    description: "Rule profile of arbitre: correctness, default or pedantic"
+    required: false
+    default: ""
+
+runs:
+  using: composite
+  steps:
+    - name: Run arbitre
+      uses: jdx/arbitre@89e2bcc95c89e7d4509061a19636c436f808a726 # v3.0.0
+      with:
+        profile: ${{ inputs.profile }}
+        config-file: ${{ github.action_path }}/arbitre.yaml
