@@ -10,6 +10,7 @@ on:
 
 jobs:
   run:
+    permissions: {}
     # uses: Friedinger/configs/.github/workflows/action-sync-webhook.yml@main
     uses: $/.github/workflows/action-sync-webhook.yml
     secrets:
