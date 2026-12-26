@@ -26,7 +26,7 @@ jobs:
           sparse-checkout: ${{ inputs.additional-labeler-config }}
 
       - name: Get Central Config
-        run: curl -s https://raw.githubusercontent.com/Friedinger/configs/refs/heads/main/conventions/labeler.yml > labeler-config.yml
+        run: curl -s https://raw.githubusercontent.com/${{ job.workflow_repository }}/${{ job.workflow_sha }}/conventions/labeler.yml > labeler-config.yml
 
       - name: Merge Configs
         if: ${{ inputs.additional-labeler-config }}
@@ -50,7 +50,7 @@ jobs:
       - name: Enforce pull request branch names
         uses: michisec/branchMatchRegex@f1b6657a893c47ee65f0c855c3fa32f7ca584514 # v3.2.0
         with:
-          path: https://raw.githubusercontent.com/Friedinger/configs/refs/heads/main/conventions/branches.yml
+          path: https://raw.githubusercontent.com/${{ job.workflow_repository }}/${{ job.workflow_sha }}/conventions/branches.yml
           useWildcardPatterns: true
           ignoreDefaultBranch: true
           comment: |
