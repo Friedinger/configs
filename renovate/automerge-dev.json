@@ -50,5 +50,6 @@
   "lockFileMaintenance": { "enabled": true, "automerge": true },
   "minimumReleaseAge": "3 days",
   "internalChecksFilter": "strict",
-  "vulnerabilityAlerts": { "minimumReleaseAge": null }
+  "vulnerabilityAlerts": { "minimumReleaseAge": null },
+  "github-actions": { "managerFilePatterns": ["/(^|/)README\\.md$/"] }
 }
