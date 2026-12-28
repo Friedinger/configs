@@ -8,6 +8,7 @@
     "@/base/automerge-digest",
     "@/base/lockfile-automerge",
     "@/base/minimum-release-age",
-    "@/base/node-major"
+    "@/base/node-major",
+    "@/base/readme-actions"
   ]
 }
