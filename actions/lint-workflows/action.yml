@@ -6,12 +6,30 @@ inputs:
     description: "Rule profile of arbitre: correctness, default or pedantic"
     required: false
     default: ""
+  additional-config:
+    description: "Additional arbitre config file in the repo, extends the shared configuration"
+    required: false
+    default: ""
 
 runs:
   using: composite
   steps:
+    - name: Combine configs
+      shell: bash
+      env:
+        ADDITIONAL_CONFIG: ${{ inputs.additional-config }}
+        COMBINED_CONFIG: ${{ runner.temp }}/combined-arbitre.yaml
+      run: |
+        {
+          echo "extends:"
+          echo "  - '$GITHUB_ACTION_PATH/arbitre.yaml'"
+          if [ -n "$ADDITIONAL_CONFIG" ]; then
+            echo "  - '$GITHUB_WORKSPACE/$ADDITIONAL_CONFIG'"
+          fi
+        } > "$COMBINED_CONFIG"
+
     - name: Run arbitre
       uses: jdx/arbitre@5af0583c9b2d2fa84da88c0fa459e941abdee12b # v3.2.0
       with:
         profile: ${{ inputs.profile }}
-        config-file: ${{ github.action_path }}/arbitre.yaml
+        config-file: ${{ runner.temp }}/combined-arbitre.yaml
