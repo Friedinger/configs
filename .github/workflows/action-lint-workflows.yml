@@ -7,6 +7,10 @@ on:
         description: "Rule profile of arbitre: correctness, default or pedantic"
         required: false
         type: string
+      additional-config:
+        description: "Additional arbitre config file in the repo, extends the shared configuration"
+        required: false
+        type: string
 
 jobs:
   lint-workflows:
@@ -22,3 +26,4 @@ jobs:
         uses: $/actions/lint-workflows
         with:
           profile: ${{ inputs.profile }}
+          additional-config: ${{ inputs.additional-config }}
