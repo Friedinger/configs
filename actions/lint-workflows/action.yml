@@ -15,19 +15,15 @@ runs:
   using: composite
   steps:
     - name: Combine configs
+      if: ${{ inputs.additional-config }}
       shell: bash
       env:
         ADDITIONAL_CONFIG: ${{ inputs.additional-config }}
-        COMBINED_CONFIG: ${{ runner.temp }}/combined-arbitre.yaml
       run: |
-        configs=("$GITHUB_ACTION_PATH/arbitre.yaml")
-        if [ -n "$ADDITIONAL_CONFIG" ]; then
-          configs+=("$GITHUB_WORKSPACE/$ADDITIONAL_CONFIG")
-        fi
-        jq -n '{extends: $ARGS.positional}' --args "${configs[@]}" > "$COMBINED_CONFIG"
+        echo "extends: [$GITHUB_ACTION_PATH/arbitre.yaml, $GITHUB_WORKSPACE/$ADDITIONAL_CONFIG]" > "$RUNNER_TEMP/arbitre.yaml"
 
     - name: Run arbitre
       uses: jdx/arbitre@5af0583c9b2d2fa84da88c0fa459e941abdee12b # v3.2.0
       with:
         profile: ${{ inputs.profile }}
-        config-file: ${{ runner.temp }}/combined-arbitre.yaml
+        config-file: ${{ inputs.additional-config && runner.temp || github.action_path }}/arbitre.yaml
